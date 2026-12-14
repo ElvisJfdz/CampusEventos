@@ -1,0 +1,81 @@
+### Estado de la API
+GET http://localhost:4000/api/health
+
+### Listar eventos
+GET http://localhost:4000/api/eventos
+
+### Buscar y filtrar eventos
+GET http://localhost:4000/api/eventos?search=react&tipo=Taller
+
+### Consultar evento
+GET http://localhost:4000/api/eventos/evt-001
+
+### Registrar evento
+POST http://localhost:4000/api/eventos
+Content-Type: application/json
+
+{
+  "titulo": "Taller de Desarrollo Web",
+  "descripcion": "Actividad práctica de programación frontend.",
+  "tipo": "Taller",
+  "fecha": "2027-04-20",
+  "hora": "10:00",
+  "modalidad": "Presencial",
+  "lugar": "Laboratorio 1",
+  "cupos": 45,
+  "ponente": "Ing. Marco Salazar"
+}
+
+### Actualizar evento (reemplaza evt-001)
+PUT http://localhost:4000/api/eventos/evt-001
+Content-Type: application/json
+
+{
+  "titulo": "Congreso de Innovación actualizado",
+  "descripcion": "Descripción actualizada.",
+  "tipo": "Conferencia",
+  "fecha": "2027-01-15",
+  "hora": "09:00",
+  "modalidad": "Presencial",
+  "lugar": "Auditorio principal",
+  "cupos": 200,
+  "ponente": "Dra. Valeria Torres"
+}
+
+### Listar participantes
+GET http://localhost:4000/api/participantes
+
+### Registrar participante (usa un correo no repetido)
+POST http://localhost:4000/api/participantes
+Content-Type: application/json
+
+{
+  "nombres": "Elena",
+  "apellidos": "Mendoza",
+  "correo": "elena.mendoza@example.edu",
+  "rol": "Estudiante"
+}
+
+### Listar inscripciones
+GET http://localhost:4000/api/inscripciones
+
+### Filtrar inscripciones por evento
+GET http://localhost:4000/api/inscripciones?eventoId=evt-001
+
+### Inscribir participante (IDs de demostración)
+POST http://localhost:4000/api/inscripciones
+Content-Type: application/json
+
+{
+  "eventoId": "evt-001",
+  "participanteId": "par-002"
+}
+
+### Consultar participantes de un evento
+GET http://localhost:4000/api/eventos/evt-001/participantes
+
+### Estadísticas
+GET http://localhost:4000/api/estadisticas
+
+### Eliminar evento de demostración (cuidado: elimina evt-001 y sus inscripciones)
+# DELETE http://localhost:4000/api/eventos/evt-001
