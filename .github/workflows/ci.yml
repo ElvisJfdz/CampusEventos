@@ -1,0 +1,64 @@
+
+name: Calidad de CampusEventos
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+
+  funcional:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar backend
+        working-directory: backend
+        run: npm install --no-audit --no-fund
+      - name: Instalar frontend
+        working-directory: frontend
+        run: npm install --no-audit --no-fund
+      - name: Iniciar API
+        run: |
+          cd backend
+          npm start > ../backend.log 2>&1 &
+      - name: Iniciar frontend
+        run: |
+          cd frontend
+          npm run dev -- --host 127.0.0.1 > ../frontend.log 2>&1 &
+      - name: Esperar servicios
+        working-directory: frontend
+        run: npx wait-on http://127.0.0.1:4000/api/health http://127.0.0.1:5173
+      - name: Ejecutar Cypress
+        working-directory: frontend
+        run: npx cypress run
